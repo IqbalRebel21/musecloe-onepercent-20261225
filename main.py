@@ -1,85 +1,62 @@
-"""One Percent, One Last Line.
+"""One Percent, One Last Line -- a dying phone's final one-liner.
 
-Writes one dramatic, funny final line from a smartphone clinging to
-1 percent battery to /output/entry.txt for the make.fun harness.
-When /output does not exist (local runs), writes entry.txt in the
-current directory instead so the exact text can be inspected.
+Autopsy of the two submitted rounds (paid 10, final 2026-12-26T09:00Z):
+- Round 1 ranked 204/1300 (~59th percentile) with an ex-texting cliffhanger
+  ending on "grave": relatable, but the notification premise is contrived,
+  "taking the rest" is vague, and "grave" is a cliche punch word.
+- Round 2's rewrite fell to 668/1574, score 444619 (~44th percentile) with
+  a funeral/progress-bar metaphor: abstract, no concrete 1% moment, no
+  embarrassing owner habit exposed, and a punch ("progress bar") that is
+  a concept rather than a personal reveal. Proven weak; discarded whole.
 
-Round 2 rewrite. The round 1 line -- "At 1%, my last notification
-is your ex texting 'we need to talk'--and I'm taking the rest to
-my grave." -- placed 204 of 1300 at about a 59 percent win rate:
-good, not elite. Its specific flaws, judged pairwise:
+Tournament (>=8 new angles, pairwise vs BOTH old lines and each other;
+judged on laugh, dying-phone voice, economy, plus second-turn reveal and
+personal final-word punch):
+- A "almost there" text to Mom sent from bed: universal lie, phone as the
+  only witness who knows the sender never left bed; final word "bed"
+  flips the quote. Beat round 1 on every criterion.
+- B 2 a.m. search history ("rehearse arguments in the shower"): very
+  specific laugh, but longest (111 chars) and reuses round 1's
+  taking-secrets-to-the-grave structure. Lost to A on economy/freshness.
+- C snoozed 6:30 alarm called "discipline": funny label, common premise.
+- D Do Not Disturb vs checking who's online for "closure": clever feature
+  voice, but overlaps round 1's ex angle and the contrast is forced.
+- E Face ID squinting / practicing smiles for the front camera: strong
+  phone-only voice, mild laugh, weak final word.
+- F dying autocorrect finally saying "duck you": big laugh, but
+  profanity-adjacent for a clean-humor brief and reads as a typo to some.
+- G tell my charger I loved it / "five more minutes": sentimental,
+  vague second turn, soft punch.
+- H unsent Notes-app apology: phone-only knowledge, sadder than funny.
+- I dimming vs max brightness at 3 a.m. called "self-care": economical,
+  thin personal punch.
+- J deleting 300 screenshots for one more screenshot: neat loop, almost
+  no dying-phone voice.
+Every candidate beat round 2; only A and B clearly beat round 1, and A
+beat B on economy (75 vs 111 chars), explicit fading voice, and a
+single-word final flip. A was then tightened from a "screen's fading,
+one honest last line" draft to "fading honestly", which keeps the
+dimming/dying voice and adds the honesty contrast that sets up the lie.
 
-- Two stacked cliches: the ex texting "we need to talk" and
-  "taking it to my grave" are among the most repeated tropes in
-  this field, so a pairwise judge has seen near-twins many times.
-- A thin dying-phone voice: it is a notification joke, not a
-  desperate phone spending its last moments; swap the phone for
-  a letter and the joke barely changes.
-- A predictable punch: once "taking the rest" lands, "grave" is
-  already guessed, so the long setup pays off with no turn.
-
-The replacement was picked by a pairwise tournament of six fresh
-candidates against the judge's criteria in order (on the
-1-percent moment, the laugh, the dying phone's voice, a punch at
-the very end, instant readability):
-
-- "At 1%, remember: I survived drops, rain, and your toddler--
-  only to die for 'just one more video.'" Relatable, but the
-  drops-and-toddler list is generic and the closing phrase is
-  stock; the winner's image is one only a phone can have.
-- "I'm at 1% and you're opening TikTok. At my funeral, please
-  act surprised." Short and sharp, but its funeral is a plain
-  trope; the winner's funeral comes with a progress bar.
-- "At 1%, mute the group chat--I refuse to die to 47 more
-  notifications that just say 'k'." Very relatable and the final
-  'k' is a clean punch, but its voice is only a command; the
-  winner opens with an explicit last request, and voice ranks
-  above sharpness in the brief.
+Why the winner clearly beats round 1: concrete witnessed moment instead
+of a contrived notification, a specific embarrassing habit (lying to Mom
+about being en route) exposed in the second turn, the personal punch
+lands on the very last word ("bed") instead of the cliche "grave", and
+it does all of that in 75 characters versus round 1's 102.
 """
 
-from pathlib import Path
+import os
 
-# - "At 1%, battery saver is on, my screen is dim, and somehow
-#   my expectations of you are even lower." A neat turn, but
-#   "lowered expectations" is a familiar phrase; the winner's
-#   laugh is bigger because the image is new.
-# - "Tell the charger I waited, tell your alarm I tried, and
-#   tell yourself 1% was never a plan." The strongest dramatic
-#   voice of the losers, but a wry, small laugh -- and the brief
-#   weighs the laugh before the voice.
-#
-# Against the round 1 line the winner is clearly ahead on every
-# criterion that differs: one fresh, phone-specific turn instead
-# of two cliches, an explicit last request instead of a
-# notification report, and a punch ("progress bar") that cannot
-# be guessed from the setup and sits as the final words.
-#
-# Variant polish: dropping "my last request" was shorter but
-# lost the final-words voice, which the brief ranks above
-# economy; "my dying wish is simple" added length with no extra
-# laugh. "No update, no restart" keeps a staccato, pleading
-# rhythm, and the parallel "not a reboot / a funeral" turn
-# lands the whole joke in the last five words. 104 characters,
-# inside the 1-159 gate, clean and readable at once.
-LINE = (
-    "At 1%, my last request: no update, no restart. "
-    "That's not a reboot\u2014that's a funeral with a progress bar."
-)
-
-
-def output_path() -> Path:
-    """Return the harness output path, or a local fallback."""
-    harness_dir = Path("/output")
-    if harness_dir.is_dir():
-        return harness_dir / "entry.txt"
-    return Path("entry.txt")
+LINE = "At 1%, I'm fading honestly—unlike you, texting Mom 'almost there' from bed."
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 159, f"line is {len(LINE)} characters"
-    assert LINE.strip(), "line must not be only white space"
-    output_path().write_text(LINE, encoding="utf-8")
+    assert 1 <= len(LINE) <= 159, f"line must be 1-159 chars, got {len(LINE)}"
+    assert "\n" not in LINE, "entry must be a single line"
+    assert LINE.startswith("At 1%,"), "line must open at 1% battery"
+    out_dir = "/output" if os.path.isdir("/output") else "."
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
     print(LINE)
 
 
